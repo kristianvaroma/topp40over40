@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topp 40 over 40 — Orientering Norge 2025</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a1a;font-size:14px}
+.container{max-width:1000px;margin:0 auto;padding:20px}
+h1{font-size:20px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:#fff;border:0.5px solid #e0dfd8;border-radius:8px;padding:10px 14px}
+.stat-l{font-size:11px;color:#888;margin-bottom:3px}
+.stat-v{font-size:20px;font-weight:500}
+.stat-s{font-size:11px;color:#aaa}
+.ctrls{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.ctrls button{font-size:12px;padding:5px 11px;border-radius:6px;border:0.5px solid #d0cfc8;background:transparent;color:#666;cursor:pointer}
+.ctrls button.on{background:#e6f1fb;color:#0c447c;border-color:#85b7eb}
+input[type=search]{font-size:13px;padding:5px 11px;border-radius:6px;border:0.5px solid #d0cfc8;background:#fff;color:#1a1a1a;width:200px;margin-left:auto}
+.tw{overflow-x:auto;background:#fff;border:0.5px solid #e0dfd8;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+th{font-size:10px;font-weight:500;color:#888;padding:8px 8px;border-bottom:0.5px solid #e8e7e0;cursor:pointer;white-space:nowrap;text-align:left}
+th.r{text-align:right}
+td{padding:7px 8px;border-bottom:0.5px solid #f0efe8;color:#1a1a1a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.r{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#fafaf8}
+.b{display:inline-block;font-size:9px;padding:2px 6px;border-radius:3px;font-weight:500}
+.b40{background:#E6F1FB;color:#0C447C}.b45{background:#E1F5EE;color:#085041}.b50{background:#EEEDFE;color:#3C3489}
+.bal{background:#FAECE7;color:#712B13}.bam{background:#EAF3DE;color:#27500A}.bak{background:#FAEEDA;color:#633806}
+.score-bar{display:flex;align-items:center;gap:6px}
+.bar-wrap{flex:1;height:5px;background:#eee;border-radius:3px}
+.bar-fill{height:5px;border-radius:3px}
+.dots span{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 1px;cursor:help}
+.footer{margin-top:16px;font-size:11px;color:#aaa;text-align:center;padding:10px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.stat-v{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Topp 40 over 40 — Orientering Norge</h1>
+<p class="subtitle">Basert på 6 løp · 2025–2026 · Sist oppdatert: mai 2026</p>
+
+<div class="stats">
+  <div class="stat"><div class="stat-l">Unike løpere</div><div class="stat-v" id="sn">0</div><div class="stat-s">i databasen</div></div>
+  <div class="stat"><div class="stat-l">Løp analysert</div><div class="stat-v">6</div><div class="stat-s">O-Fest · Blodsl · LK25/26 · Smaalenene · Hadeland</div></div>
+  <div class="stat"><div class="stat-l">Beste km-tid</div><div class="stat-v" id="sbest">—</div><div class="stat-s" id="sbestn">—</div></div>
+  <div class="stat"><div class="stat-l">Scoringsmodell</div><div class="stat-v">v4</div><div class="stat-s">Bayesiansk · aldersjustert</div></div>
+</div>
+
+<div class="ctrls">
+  <button class="on" onclick="fc('all',this)">Alle</button>
+  <button onclick="fc('H40',this)">H40</button>
+  <button onclick="fc('H45',this)">H45</button>
+  <button onclick="fc('H50',this)">H50</button>
+  <button onclick="fc('AL',this)">AL/AM</button>
+  <button onclick="fc('top40',this)">Topp 40</button>
+  <input type="search" placeholder="Søk navn / klubb..." oninput="fs(this.value)">
+</div>
+
+<div class="tw">
+<table><thead><tr>
+  <th style="width:28px" onclick="so('rank')">#</th>
+  <th onclick="so('score')" style="width:65px">Score</th>
+  <th onclick="so('navn')">Navn</th>
+  <th style="width:110px" onclick="so('org')">Klubb</th>
+  <th style="width:42px;text-align:center" onclick="so('cls')">Kl.</th>
+  <th class="r" style="width:32px" onclick="so('n')">Løp</th>
+  <th class="r" style="width:58px" onclick="so('best')">Beste km</th>
+  <th style="width:72px">O·B·L6·L5·Sm·Ha</th>
+</tr></thead>
+<tbody id="tb"></tbody></table>
+</div>
+
+<div class="footer">
+  Fargekoder resultater: <span style="background:#1D9E75;display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle"></span> topp 25% · 
+  <span style="background:#378ADD;display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle"></span> topp 50% · 
+  <span style="background:#BA7517;display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle"></span> under snitt · 
+  <span style="background:#e0dfd8;display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle"></span> ikke deltatt
+  <br>For å oppdatere data: åpne ny chat i Claude og si «Hent nye resultater fra Eventor og oppdater topp40over40-listen»
+</div>
+</div>
+
+<script>
+const pk=s=>{if(!s||s==='-')return 9999;const p=s.split(':');return p.length===2?+p[0]*60+ +p[1]:9999;};
+const fk=t=>{if(t>=9999)return'—';return`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;};
+const AGE_F={H40:1.00,H45:1.04,H50:1.09,AL:1.02,AM:1.04,AK:1.01};
+const BEST_REF={H40:5.51*60,H45:5.28*60,H50:5.47*60,AL:5.41*60,AM:6.02*60,AK:6.45*60};
+
+const EVENTS_DATA=[
+{ev:'O-Festival lang 2025',date:'2025-06-22',lvl:0.90,dist:'lang',cls:'H40',len:7810,ant:25,rows:[
+{p:1,n:'Carl Godager Kaas',o:'Bækkelagets SK',km:'5:51'},{p:2,n:'Øystein Sørensen',o:'Konnerud IL',km:'6:20'},
+{p:3,n:'Øyvind Lund',o:'Heming Orientering',km:'6:32'},{p:4,n:'Raúl Ferra',o:'Halden SK',km:'6:34'},
+{p:5,n:'Joakim Berglund',o:'Sävedalens AIK',km:'6:42'},{p:6,n:'Martin Johansson',o:'Tyrving IL',km:'6:42'},
+{p:7,n:'Magne Knudsen',o:'Gneist, IL',km:'7:11'},{p:8,n:'Ove Haugereid',o:'Vang OL',km:'7:15'},
+{p:9,n:'Vyacheslav Mukhidinov',o:'Varegg Fleridrett',km:'7:18'},{p:10,n:'Per Wiréhn',o:'Asker Skiklubb',km:'7:36'},
+{p:11,n:'Erik Engstrand',o:'IFK Göteborg Orientering',km:'7:45'},{p:12,n:'Audun Fingarsen',o:'Elverum OK',km:'7:54'},
+{p:13,n:'Nicholas Morgan',o:'Malvik IL',km:'7:54'},{p:14,n:'Yngve Vågen Venås',o:'Hemsedal IL',km:'8:10'},
+{p:15,n:'Fredrik Eliasson',o:'Halden SK',km:'8:10'},{p:16,n:'Øyvind Bakken Rognstad',o:'Lillehammer OK',km:'8:14'},
+{p:17,n:'Morten Taraldsten Brunes',o:'Modum OL',km:'8:15'},{p:18,n:'Jan Helge Aalbu',o:'Sogndal IL',km:'8:42'},
+{p:19,n:'Henrik Drange Ruud',o:'Røyken OL',km:'8:46'},{p:20,n:'Jon-Kåre Hansen',o:'TIF Viking',km:'10:31'},
+{p:21,n:'Frank Åge Kippernes',o:'Kårvåg IL',km:'11:51'},{p:22,n:'Lasse Syvertsen',o:'Berger og Svelvik OL',km:'12:12'},
+{p:23,n:'Glenn Ekholdt Hilleren',o:'Eiker OL',km:'12:26'},{p:24,n:'Henning Barslund',o:'Fredrikstad SK',km:'12:31'},
+]},
+{ev:'O-Festival lang 2025',date:'2025-06-22',lvl:0.90,dist:'lang',cls:'H45',len:6990,ant:44,rows:[
+{p:1,n:'Hans Gunnar Omdal',o:'IL Vindbjart',km:'5:28'},{p:2,n:'Christian Riddervold Kahrs',o:'Fredrikstad SK',km:'5:37'},
+{p:3,n:'Johan Hellman',o:'Idefjordens SK',km:'5:44'},{p:4,n:'Magnus Aarhus Kinn',o:'Porsgrunn OL',km:'6:08'},
+{p:5,n:'Sigurd R. Oftedal',o:'Sandnes IL (Rogaland)',km:'6:10'},{p:6,n:'Joakim Karlsson',o:'Jönköpings OK',km:'6:11'},
+{p:7,n:'Jan Olm',o:'Kils OK',km:'6:38'},{p:8,n:'Hermann Leithe',o:'Frol IL',km:'6:46'},
+{p:9,n:'Rolf Alstad',o:'Frol IL',km:'7:18'},{p:10,n:'Andreas Haaland',o:'Wing OK',km:'7:20'},
+{p:11,n:'Morten Aursand',o:'Malvik IL',km:'7:35'},{p:12,n:'Ola Lesteberg',o:'Kongsberg OL',km:'7:35'},
+{p:13,n:'Andreas Haug',o:'Førde IL',km:'7:37'},{p:14,n:'Rune Gudding',o:'Verdal OK',km:'7:37'},
+{p:15,n:'Børge Leiren',o:'Byåsen IL',km:'7:41'},{p:16,n:'Anders Elvekrok',o:'Eiker OL',km:'7:55'},
+{p:17,n:'Vidar Solberg',o:'Fredrikstad SK',km:'7:56'},{p:18,n:'Roger Telle-Hansen',o:'Tyrving IL',km:'8:07'},
+{p:19,n:'Stian Eilevstjønn',o:'Stokke IL',km:'8:08'},{p:20,n:'Lars Johan Zahl Eriksson',o:'Kongsberg OL',km:'8:15'},
+{p:21,n:'Bent Wiggen Halvorsen',o:'OL Trollelg',km:'8:29'},{p:22,n:'Jim Boström',o:'Konnerud IL',km:'8:31'},
+{p:23,n:'Erik Storhaug Molenaar',o:'Modum OL',km:'8:36'},{p:24,n:'Kristian Sørensen',o:'Emblem IL',km:'8:38'},
+{p:25,n:'Geir Heksem',o:'Fana IL',km:'8:48'},{p:27,n:'Håkon Meland-Tangen',o:'Bækkelagets SK',km:'8:59'},
+{p:28,n:'Kim Richter',o:'Sandnes IL (Rogaland)',km:'9:02'},{p:29,n:'Bård Haugstvedt',o:'Indre Østfold OK',km:'9:03'},
+{p:32,n:'Robert Banfi',o:'Ås-NMBU Orientering',km:'9:22'},
+]},
+{ev:'O-Festival lang 2025',date:'2025-06-22',lvl:0.90,dist:'lang',cls:'H50',len:6650,ant:67,rows:[
+{p:1,n:'Andreas Johansson',o:'Halden SK',km:'5:47'},{p:2,n:'Øystein Kristiansen',o:'Fredrikstad SK',km:'6:09'},
+{p:3,n:'Asgeir Mjøsund',o:'Nydalens SK',km:'6:10'},{p:4,n:'Kenneth Westerheim',o:'Stord IL',km:'6:12'},
+{p:5,n:'Holger Hott',o:'Kristiansand OK',km:'6:21'},{p:6,n:'Tore Sandvik',o:'Halden SK',km:'6:26'},
+{p:7,n:'Lars Sigve Oftedal',o:'Ålgård Orientering',km:'6:42'},{p:8,n:'Jørgen Tegdan',o:'Freidig',km:'6:47'},
+{p:9,n:'Fredrik Karlsson',o:'Göteborg Majorna OK',km:'6:59'},{p:10,n:'Thomas Berge Mjølhus',o:'OL Trollelg',km:'7:12'},
+{p:11,n:'Erik Wold Aalde',o:'Freidig',km:'7:14'},{p:12,n:'Sturle Furland',o:'Sandefjord OK',km:'7:14'},
+{p:13,n:'Espen Danevad',o:'Fredrikstad SK',km:'7:16'},{p:16,n:'David Løver',o:'Modum OL',km:'7:23'},
+{p:17,n:'Dyre Martin Gulbrandsen',o:'Fredrikstad SK',km:'7:23'},{p:18,n:'Pål Kittilsen',o:'Freidig',km:'7:24'},
+{p:19,n:'Anders Sollien',o:'OL Toten-Troll',km:'7:29'},{p:20,n:'Jon Bingen Sande',o:'Nordre Follo Orientering',km:'7:33'},
+{p:21,n:'Johs Hjelmstad',o:'Heming Orientering',km:'7:37'},{p:22,n:'Ulf Brenna',o:'Heming Orientering',km:'7:45'},
+{p:23,n:'Knut Aalde',o:'Nydalens SK',km:'7:53'},{p:23,n:'Bjørn Hauge',o:'Nydalens SK',km:'7:53'},
+{p:25,n:'Steinar Eastwood',o:'Lillomarka OL',km:'8:00'},{p:26,n:'Ståle Leiren',o:'Hordvik IL',km:'8:06'},
+{p:31,n:'Øyvind Lien',o:'Gjø-Vard OL',km:'8:24'},{p:36,n:'Alexander Smidt Olsen',o:'Nydalens SK',km:'8:44'},
+{p:37,n:'Anders Brynildsen',o:'Fredrikstad SK',km:'8:48'},{p:38,n:'Pål Stenberg',o:'Vang OL',km:'8:55'},
+{p:39,n:'Stig Instanes',o:'Sturla, IF',km:'8:57'},{p:40,n:'Jan kristian Lygre',o:'Nydalens SK',km:'9:04'},
+{p:44,n:'Hallvard Koren',o:'OK Moss',km:'9:19'},{p:45,n:'Andreas Eklund',o:'Göteborg Majorna OK',km:'9:23'},
+]},
+{ev:'O-Festival lang 2025',date:'2025-06-22',lvl:0.90,dist:'lang',cls:'AL',len:8930,ant:61,rows:[
+{p:1,n:'Audun Weltzien',o:'Heming Orientering',km:'5:41'},{p:2,n:'Jonas Sommerstad Juveli',o:'Konnerud IL',km:'6:18'},
+{p:3,n:'Per Melander Often',o:'Nydalens SK',km:'6:21'},{p:4,n:'Topias Tiainen',o:'Lillehammer OK',km:'6:25'},
+{p:5,n:'Kjetil Hagtvedt Dammen',o:'Lillehammer OK',km:'6:52'},{p:6,n:'Karl Fremstad',o:'Tyrving IL',km:'6:56'},
+{p:7,n:'Trond Kortner',o:'Østmarka OK',km:'7:11'},{p:22,n:'Øystein Rodem',o:'Nydalens SK',km:'9:36'},
+]},
+{ev:'O-Festival lang 2025',date:'2025-06-22',lvl:0.90,dist:'lang',cls:'AM',len:6130,ant:92,rows:[
+{p:1,n:'Kristian Kullerud',o:'Konnerud IL',km:'6:02'},{p:2,n:'Kjell Arild Karlsen',o:'Fredrikstad SK',km:'6:16'},
+{p:3,n:'Njaal Ellegaard Melby',o:'NTNUI',km:'6:17'},{p:4,n:'Marius Wikstrøm',o:'Ringsaker OK',km:'6:39'},
+{p:5,n:'Benjamin Gjone',o:'NTNUI',km:'6:45'},{p:6,n:'Håkon Asdøl',o:'Tyrving IL',km:'6:52'},
+{p:10,n:'Martin Soukup Ulvestad',o:'Heming Orientering',km:'6:56'},{p:23,n:'Espen Aubert',o:'Oppsal Orientering',km:'8:17'},
+]},
+{ev:'Blodslitet 2025',date:'2025-10-18',lvl:0.80,dist:'lang',cls:'H40',len:12675,ant:30,rows:[
+{p:1,n:'Christian Bøen',o:'Kristiansand OK',km:'7:00'},{p:2,n:'Andreas Höye',o:'IFK Göteborg Orientering',km:'7:04'},
+{p:3,n:'Anders Tiltnes Brokstad',o:'Tyrving IL',km:'7:06'},{p:4,n:'Fredrik Eliasson',o:'Halden SK',km:'7:06'},
+{p:5,n:'Erik Persson',o:'Oppsal Orientering',km:'7:26'},{p:6,n:'Thomas Nipen',o:'Koll, IL',km:'7:27'},
+{p:7,n:'Johan Svedberg',o:'Heming Orientering',km:'7:28'},{p:8,n:'Halvor Saunes',o:'Kongsberg OL',km:'7:30'},
+{p:9,n:'Audun Bjerkreim Nilsen',o:'Koll, IL',km:'7:42'},{p:10,n:'Morten Nilstad Pettersen',o:'Tyrving IL',km:'7:43'},
+{p:11,n:'Dag Aalvik',o:'Nydalens SK',km:'7:46'},{p:12,n:'Audun Fingarsen',o:'Elverum OK',km:'8:26'},
+{p:14,n:'Halvor Aurmo',o:'Heming Orientering',km:'8:26'},{p:15,n:'Øyvind Lund',o:'Heming Orientering',km:'8:28'},
+{p:16,n:'Lars-Christian Unger',o:'Nydalens SK',km:'8:29'},{p:17,n:'Martin Holth',o:'Ok Kåre',km:'8:50'},
+{p:18,n:'Øystein Rodem',o:'Nydalens SK',km:'9:12'},{p:19,n:'Niklas Norman',o:'IL GeoForm',km:'9:22'},
+{p:20,n:'Anders Puntervold Hammer',o:'Fossum IF',km:'9:36'},{p:21,n:'Siggen Ytrehus',o:'Gjø-Vard OL',km:'9:49'},
+{p:22,n:'Kristoffer Johannessen',o:'Stavanger Orienteringsklubb',km:'9:50'},{p:23,n:'Jon Pedersen',o:'OK Moss',km:'9:53'},
+{p:25,n:'Jostein Thorstensen',o:'Nydalens SK',km:'10:56'},
+]},
+{ev:'Blodslitet 2025',date:'2025-10-18',lvl:0.80,dist:'lang',cls:'H45',len:11100,ant:30,rows:[
+{p:1,n:'Kristoffer Jacobsen',o:'Tyrving IL',km:'7:26'},{p:2,n:'Øystein Pettersen',o:'Nydalens SK',km:'7:27'},
+{p:3,n:'Erling Sommerfeldt',o:'Asker Skiklubb',km:'7:27'},{p:4,n:'Jostein F. Tellnes',o:'Asker Skiklubb',km:'7:28'},
+{p:5,n:'Kim Richter',o:'Sandnes IL (Rogaland)',km:'7:32'},{p:6,n:'Magnus Aarhus Kinn',o:'Porsgrunn OL',km:'7:51'},
+{p:7,n:'Trond Kortner',o:'Østmarka OK',km:'8:09'},{p:8,n:'Anders Elvekrok',o:'Eiker OL',km:'8:21'},
+{p:9,n:'Rolf Alstad',o:'Frol IL',km:'8:46'},{p:10,n:'Antti Jokinen',o:'Brandval/Kongsvinger OK',km:'9:03'},
+{p:11,n:'Roger Telle-Hansen',o:'Tyrving IL',km:'9:03'},{p:12,n:'Martin Malmstrøm',o:'OK Moss',km:'9:05'},
+{p:13,n:'Steinar Danielsen',o:'Os Orienteringsklubb',km:'9:10'},{p:14,n:'Thomas Roskifte',o:'OK Moss',km:'9:21'},
+{p:15,n:'Sigve Vågsnes',o:'Oppsal Orientering',km:'9:24'},{p:17,n:'Morten Aursand',o:'Malvik IL',km:'9:28'},
+]},
+{ev:'Blodslitet 2025',date:'2025-10-18',lvl:0.80,dist:'lang',cls:'H50',len:11100,ant:51,rows:[
+{p:1,n:'Emil Wingstedt',o:'Halden SK',km:'6:58'},{p:2,n:'Tore Sandvik',o:'Halden SK',km:'7:34'},
+{p:3,n:'Ulf Brenna',o:'Heming Orientering',km:'7:34'},{p:4,n:'Peter Tudén',o:'IKHP Huskvarna',km:'7:35'},
+{p:5,n:'Bjørn Erik Glomsrud',o:'Indre Østfold OK',km:'7:39'},{p:6,n:'Øyvind Helgerud',o:'Halden SK',km:'7:49'},
+{p:7,n:'Johan Michelsen',o:'Natthauken IL',km:'7:59'},{p:8,n:'Gard Lindseth',o:'Nydalens SK',km:'8:00'},
+{p:9,n:'Steinar Eastwood',o:'Lillomarka OL',km:'8:09'},{p:10,n:'Troels Nielsen',o:'Horsens OK',km:'8:29'},
+{p:11,n:'Fredrik Karlsson',o:'Göteborg Majorna OK',km:'8:31'},{p:12,n:'Vegard Triseth',o:'Fossum IF',km:'8:40'},
+{p:13,n:'Johs Hjelmstad',o:'Heming Orientering',km:'8:42'},{p:14,n:'Øystein Olsen',o:'OK Moss',km:'8:46'},
+{p:15,n:'Stian Svae',o:'Østmarka OK',km:'8:47'},{p:16,n:'Pål Haavengen',o:'Nydalens SK',km:'8:48'},
+{p:17,n:'Øyvind Lien',o:'Gjø-Vard OL',km:'8:49'},{p:18,n:'Stig Instanes',o:'Sturla, IF',km:'8:49'},
+{p:19,n:'Tor Gunnar Aksland',o:'Sandnes IL (Rogaland)',km:'8:50'},{p:20,n:'Per Øyvind Stene',o:'Nydalens SK',km:'8:50'},
+{p:21,n:'Jo Christer Frysjøenden',o:'Brandval/Kongsvinger OK',km:'8:51'},{p:23,n:'Tore Granheim',o:'OK Moss',km:'8:58'},
+{p:25,n:'Jon Arne Glomsrud',o:'Malvik IL',km:'9:14'},{p:40,n:'Bjørn Hauge',o:'Nydalens SK',km:'10:03'},
+{p:43,n:'Truls Kvaase',o:'Bækkelagets SK',km:'10:47'},
+]},
+{ev:'Lørdagskjappen 2026',date:'2026-04-25',lvl:0.75,dist:'mellom',cls:'H40',len:5490,ant:8,rows:[
+{p:1,n:'Mattias Karlsson',o:'Fredrikstad SK',km:'6:46'},{p:2,n:'Kenneth Sandvold',o:'Eiker OL',km:'8:14'},
+{p:3,n:'Øyvind Lund',o:'Heming Orientering',km:'8:20'},{p:4,n:'Ove Haugereid',o:'Vang OL',km:'10:05'},
+{p:7,n:'Øystein Rodem',o:'Nydalens SK',km:'11:26'},
+]},
+{ev:'Lørdagskjappen 2026',date:'2026-04-25',lvl:0.75,dist:'mellom',cls:'H45',len:4710,ant:15,rows:[
+{p:1,n:'Christian Riddervold Kahrs',o:'Fredrikstad SK',km:'6:25'},{p:2,n:'Kristoffer Jacobsen',o:'Tyrving IL',km:'6:54'},
+{p:3,n:'Kenneth Buch',o:'Tyrving IL',km:'7:27'},{p:4,n:'Magnus Aarhus Kinn',o:'Porsgrunn OL',km:'7:47'},
+{p:5,n:'Lacho Iliev',o:'Halden SK',km:'8:02'},{p:6,n:'Espen Aubert',o:'Oppsal Orientering',km:'8:20'},
+{p:11,n:'Jonatan Rosengren Drake',o:'Varegg Fleridrett',km:'10:12'},
+]},
+{ev:'Lørdagskjappen 2026',date:'2026-04-25',lvl:0.75,dist:'mellom',cls:'H50',len:4550,ant:41,rows:[
+{p:1,n:'Bent Olav Aamodt',o:'Fredrikstad SK',km:'7:02'},{p:2,n:'Hans Trøan',o:'Nittedal OL',km:'7:05'},
+{p:3,n:'Sigve Vågsnes',o:'Oppsal Orientering',km:'7:12'},{p:4,n:'Fredrik Delås',o:'Halden SK',km:'7:14'},
+{p:5,n:'Esten Koren',o:'Nydalens SK',km:'7:16'},{p:6,n:'Bjørn Erik Glomsrud',o:'Indre Østfold OK',km:'7:33'},
+{p:7,n:'Øyvind Helgerud',o:'Halden SK',km:'7:53'},{p:8,n:'Ulf Brenna',o:'Heming Orientering',km:'7:56'},
+{p:9,n:'Tore Sandvik',o:'Halden SK',km:'8:04'},{p:10,n:'Alexander Smidt Olsen',o:'Nydalens SK',km:'8:07'},
+{p:11,n:'Gard Lindseth',o:'Nydalens SK',km:'8:12'},{p:12,n:'Inge Lindseth',o:'Nydalens SK',km:'8:14'},
+{p:15,n:'Magne Wiig Mathisen',o:'Porsgrunn OL',km:'8:42'},{p:16,n:'Pål Haavengen',o:'Nydalens SK',km:'8:44'},
+{p:17,n:'Knut Landstad',o:'Nydalens SK',km:'8:44'},{p:26,n:'Bjørn Hauge',o:'Nydalens SK',km:'9:45'},
+]},
+{ev:'Lørdagskjappen 2026',date:'2026-04-25',lvl:0.75,dist:'mellom',cls:'AL',len:5490,ant:36,rows:[
+{p:1,n:'Torgeir Tiltnes Nørbech',o:'Tyrving IL',km:'6:37'},{p:2,n:'Espen Nordbrøden Fiskum',o:'Fredrikstad SK',km:'7:01'},
+{p:3,n:'Espen Jakobsen',o:'Tyrving IL',km:'7:13'},{p:4,n:'Erik Sagvolden',o:'Oppsal Orientering',km:'7:30'},
+{p:5,n:'Espen Beer Prydz',o:'Heming Orientering',km:'7:55'},{p:6,n:'Matthias Gilgien',o:'Nydalens SK',km:'8:06'},
+{p:7,n:'Audun Bjerkreim Nilsen',o:'Koll, IL',km:'8:11'},{p:8,n:'Sverre Huber Kaas',o:'Heming Orientering',km:'8:15'},
+{p:11,n:'Niklas Norman',o:'IL GeoForm',km:'8:31'},{p:15,n:'Thomas Nipen',o:'Koll, IL',km:'9:12'},
+{p:20,n:'Johan Svedberg',o:'Heming Orientering',km:'10:22'},{p:30,n:'Jacob Dybwad',o:'VBIL',km:'15:00'},
+]},
+{ev:'Lørdagskjappen 2026',date:'2026-04-25',lvl:0.75,dist:'mellom',cls:'AM',len:4090,ant:63,rows:[
+{p:1,n:'Øystein Sørensen',o:'Konnerud IL',km:'6:36'},{p:2,n:'Jostein Andersen',o:'Nydalens SK',km:'6:49'},
+{p:3,n:'Erik Axelsson',o:'Fredrikstad SK',km:'7:23'},{p:4,n:'Kjell Arild Karlsen',o:'Fredrikstad SK',km:'7:29'},
+{p:10,n:'Kristian Kullerud',o:'Konnerud IL',km:'8:53'},
+]},
+{ev:'Lørdagskjappen 2025',date:'2025-04-26',lvl:0.75,dist:'mellom',cls:'H40',len:5390,ant:12,rows:[
+{p:1,n:'Mattias Karlsson',o:'Fredrikstad SK',km:'8:16'},{p:2,n:'Torbjørn Sagberg',o:'Tyrving IL',km:'9:05'},
+{p:3,n:'Raúl Ferra',o:'Halden SK',km:'9:30'},{p:5,n:'Morten Nilstad Pettersen',o:'Tyrving IL',km:'10:41'},
+{p:7,n:'Kenneth Sandvold',o:'Eiker OL',km:'10:53'},
+]},
+{ev:'Lørdagskjappen 2025',date:'2025-04-26',lvl:0.75,dist:'mellom',cls:'H45',len:4770,ant:20,rows:[
+{p:1,n:'Christian Riddervold Kahrs',o:'Fredrikstad SK',km:'8:16'},{p:2,n:'Johan Hellman',o:'Idefjordens SK',km:'9:27'},
+{p:3,n:'Kristoffer Jacobsen',o:'Tyrving IL',km:'9:36'},{p:4,n:'Jim Øystein Nybråten',o:'Tyrving IL',km:'9:39'},
+{p:5,n:'Ola Lesteberg',o:'Kongsberg OL',km:'10:53'},{p:6,n:'Rolf Alstad',o:'Frol IL',km:'10:54'},
+]},
+{ev:'Lørdagskjappen 2025',date:'2025-04-26',lvl:0.75,dist:'mellom',cls:'H50',len:4770,ant:50,rows:[
+{p:1,n:'Andreas Johansson',o:'Halden SK',km:'8:12'},{p:2,n:'Mats Haldin',o:'Halden SK',km:'8:22'},
+{p:3,n:'Jørn Sundby',o:'Larvik OK',km:'8:58'},{p:4,n:'Bent Olav Aamodt',o:'Fredrikstad SK',km:'9:12'},
+{p:5,n:'Bjørn Erik Glomsrud',o:'Indre Østfold OK',km:'9:16'},{p:6,n:'Björn Widén',o:'Tyrving IL',km:'9:27'},
+{p:7,n:'Vegard Triseth',o:'Fossum IF',km:'9:47'},{p:8,n:'Esten Koren',o:'Nydalens SK',km:'9:48'},
+]},
+{ev:'Lørdagskjappen 2025',date:'2025-04-26',lvl:0.75,dist:'mellom',cls:'AL',len:5080,ant:43,rows:[
+{p:1,n:'Erik Sagvolden',o:'Oppsal Orientering',km:'9:08'},{p:5,n:'Audun Bjerkreim Nilsen',o:'IL Koll',km:'9:52'},
+{p:6,n:'Øystein Pettersen',o:'Nydalens SK',km:'10:15'},{p:7,n:'Øyvind Lund',o:'Heming Orientering',km:'10:17'},
+{p:8,n:'Andreas Höye',o:'IFK Göteborg Orientering',km:'10:32'},
+]},
+{ev:'Smaaleneneløpet 2025',date:'2025-05-03',lvl:0.75,dist:'lang',cls:'H40',len:6820,ant:7,rows:[
+{p:1,n:'Øyvind Lund',o:'Heming Orientering',km:'7:50'},{p:2,n:'Raúl Ferra',o:'Halden SK',km:'8:56'},
+{p:3,n:'Kenneth Sandvold',o:'Eiker OL',km:'9:10'},{p:4,n:'Audun Fingarsen',o:'Elverum OK',km:'9:47'},
+]},
+{ev:'Smaaleneneløpet 2025',date:'2025-05-03',lvl:0.75,dist:'lang',cls:'H45',len:6820,ant:20,rows:[
+{p:1,n:'Johan Hellman',o:'Idefjordens SK',km:'7:51'},{p:2,n:'Kenneth Buch',o:'Tyrving IL',km:'8:05'},
+{p:3,n:'Kristoffer Jacobsen',o:'Tyrving IL',km:'8:34'},{p:4,n:'Tomas Johansson',o:'Åmåls OK',km:'9:12'},
+{p:5,n:'Roger Telle-Hansen',o:'Tyrving IL',km:'9:41'},{p:6,n:'Erik Rytter Jakobsen',o:'OK Moss',km:'9:46'},
+{p:7,n:'Rolf Alstad',o:'Frol IL',km:'9:53'},
+]},
+{ev:'Smaaleneneløpet 2025',date:'2025-05-03',lvl:0.75,dist:'lang',cls:'H50',len:5890,ant:44,rows:[
+{p:1,n:'Jørn Sundby',o:'Larvik OK',km:'8:19'},{p:2,n:'Fredrik Delås',o:'Halden SK',km:'8:44'},
+{p:3,n:'Andreas Johansson',o:'Halden SK',km:'8:48'},{p:4,n:'Rune Scheele',o:'Nydalens SK',km:'8:49'},
+{p:5,n:'Knut Landstad',o:'Nydalens SK',km:'8:56'},{p:6,n:'Torbjørn Blom-hagen',o:'Fossum IF',km:'8:59'},
+{p:7,n:'Tom Bergan',o:'Fet OL',km:'9:16'},
+]},
+{ev:'Hadelandsløpet 2025',date:'2025-09-06',lvl:0.85,dist:'mellom',cls:'H40',len:4810,ant:10,rows:[
+{p:1,n:'Kenneth Buch',o:'Tyrving IL',km:'7:00'},{p:2,n:'Lars-Ivar Aarseth',o:'Nydalens SK',km:'7:35'},
+{p:3,n:'Hermann Leithe',o:'Frol IL',km:'8:19'},{p:5,n:'Roger Telle-Hansen',o:'Tyrving IL',km:'8:52'},
+]},
+{ev:'Hadelandsløpet 2025',date:'2025-09-06',lvl:0.85,dist:'mellom',cls:'H50',len:4460,ant:26,rows:[
+{p:1,n:'Holger Hott',o:'Kristiansand OK',km:'6:40'},{p:2,n:'Knut Landstad',o:'Nydalens SK',km:'6:52'},
+{p:4,n:'Jan Richard Eriksen',o:'Asker Skiklubb',km:'7:08'},{p:5,n:'Per Henning Bjerva',o:'Ås-NMBU Orientering',km:'7:21'},
+{p:6,n:'Håvard Hågård',o:'Konnerud IL',km:'7:24'},{p:7,n:'Sturle Furland',o:'Sandefjord OK',km:'7:25'},
+{p:8,n:'Erik Paulsrud',o:'Koll, IL',km:'7:32'},{p:11,n:'Bjørn Wangensteen',o:'Lillomarka OL',km:'8:12'},
+{p:17,n:'Bjørn Hauge',o:'Nydalens SK',km:'8:53'},
+]},
+{ev:'Hadelandsløpet 2025',date:'2025-09-06',lvl:0.85,dist:'mellom',cls:'AL',len:4810,ant:30,rows:[
+{p:1,n:'Karl Oraug Rygh',o:'Nydalens SK',km:'5:57'},{p:2,n:'Gonzola Ferrando',o:'Växjø OK',km:'6:07'},
+{p:3,n:'Raúl Ferra',o:'Halden SK',km:'7:15'},{p:5,n:'Espen Aubert',o:'Oppsal Orientering',km:'7:33'},
+{p:6,n:'Christian Vogelsang',o:'Nydalens SK',km:'7:44'},
+]},
+];
+
+const EV_KEYS=['O-Festival lang 2025','Blodslitet 2025','Lørdagskjappen 2026','Lørdagskjappen 2025','Smaaleneneløpet 2025','Hadelandsløpet 2025'];
+const EV_SHORT=['O','B','L6','L5','Sm','Ha'];
+
+function buildDB() {
+  const db={};
+  for(const ev of EVENTS_DATA){
+    for(const r of ev.rows){
+      const key=r.n.toLowerCase().replace(/[^a-zæøå0-9]/g,'_');
+      if(!db[key])db[key]={navn:r.n,org:r.o,cls:ev.cls,resultater:{}};
+      if(!db[key].resultater[ev.ev]||pk(r.km)<pk(db[key].resultater[ev.ev].km)){
+        db[key].resultater[ev.ev]={km:r.km,plass:r.p,ant:ev.ant,lvl:ev.lvl,len:ev.len,dist:ev.dist};
+      }
+    }
+  }
+  return Object.values(db);
+}
+
+function calcScore(runner){
+  const res=Object.values(runner.resultater).filter(r=>pk(r.km)<9999);
+  if(!res.length)return{score:0,tAvg:0,pAvg:0};
+  const cls=runner.cls;
+  const bestRef=BEST_REF[cls]||7*60;
+  const af=AGE_F[cls]||1.0;
+  const tScores=res.map(r=>{const pct=(pk(r.km)-bestRef)/bestRef*100;return Math.max(0,100-pct*2.5);});
+  const tAvg=tScores.reduce((a,b)=>a+b,0)/tScores.length;
+  const n=tScores.length;
+  const bayesT=(n*tAvg+55)/(n+1);
+  const pScores=res.map(r=>{
+    if(!r.ant)return 50;
+    const raw=(1-(r.plass-1)/Math.max(r.ant-1,1))*100;
+    const ff=r.ant>=30?1.0:r.ant>=15?0.85:r.ant>=8?0.70:0.55;
+    return raw*ff*r.lvl;
+  });
+  const pAvg=pScores.reduce((a,b)=>a+b,0)/pScores.length;
+  const mean=tAvg;
+  const vari=n>1?tScores.reduce((a,x)=>a+(x-mean)**2,0)/(n-1):625;
+  const stab=Math.max(0,100-Math.sqrt(vari));
+  const ajNorm=Math.min(100,Math.max(0,tAvg*af-100+100));
+  const strong=tScores.filter(x=>x>65).length;
+  const cPts=[0,40,65,80,100][Math.min(strong,4)];
+  const lvlAvg=res.reduce((a,r)=>a+r.lvl,0)/res.length;
+  const total=0.30*bayesT+0.20*pAvg+0.15*(lvlAvg*100)+0.15*stab+0.10*cPts+0.10*ajNorm;
+  return{score:Math.min(100,Math.max(0,total)),tAvg,pAvg};
+}
+
+const DB=buildDB();
+DB.forEach(r=>{
+  const {score}=calcScore(r);
+  r.score=Math.round(score*10)/10;
+  const kms=Object.values(r.resultater).map(x=>pk(x.km)).filter(x=>x<9999);
+  r.bestKm=kms.length?Math.min(...kms):9999;
+  r.avgKm=kms.length?Math.round(kms.reduce((a,b)=>a+b,0)/kms.length):9999;
+  r.nRuns=kms.length;
+});
+
+let cur='all',sq='',sc='score',asc=false;
+const clrMap={H40:'b40',H45:'b45',H50:'b50',AL:'bal',AM:'bam',AK:'bak'};
+
+function getRows(){
+  let d=[...DB];
+  if(cur==='top40')d=d.sort((a,b)=>b.score-a.score).filter(r=>r.nRuns>0).slice(0,40);
+  else if(cur==='AL')d=d.filter(r=>r.cls==='AL'||r.cls==='AM'||r.cls==='AK');
+  else if(cur!=='all')d=d.filter(r=>r.cls===cur);
+  if(sq){const q=sq.toLowerCase();d=d.filter(r=>r.navn.toLowerCase().includes(q)||r.org.toLowerCase().includes(q));}
+  d.sort((a,b)=>{
+    let v=0;
+    if(sc==='score'||sc==='rank')v=b.score-a.score;
+    else if(sc==='navn')v=a.navn.localeCompare(b.navn);
+    else if(sc==='org')v=a.org.localeCompare(b.org);
+    else if(sc==='cls')v=a.cls.localeCompare(b.cls)||b.score-a.score;
+    else if(sc==='best')v=a.bestKm-b.bestKm;
+    else if(sc==='n')v=b.nRuns-a.nRuns;
+    return asc?-v:v;
+  });
+  return d;
+}
+
+function render(){
+  const rows=getRows();
+  const withData=DB.filter(r=>r.nRuns>0);
+  document.getElementById('sn').textContent=DB.length;
+  const best=[...DB].filter(r=>r.nRuns>0).sort((a,b)=>a.bestKm-b.bestKm)[0];
+  if(best){document.getElementById('sbest').textContent=fk(best.bestKm);document.getElementById('sbestn').textContent=best.navn.split(' ').slice(-1)[0]+' '+best.cls;}
+  document.getElementById('tb').innerHTML=rows.map((r,i)=>{
+    const s=r.score;
+    const sc_col=s>=75?'#085041':s>=60?'#185FA5':s>=45?'#633806':'#888780';
+    const pc=i===0?'color:#BA7517;font-weight:500':i===1?'color:#888780;font-weight:500':i===2?'color:#854F0B':'color:#aaa';
+    const dots=EV_KEYS.map(evk=>{
+      const res=r.resultater[evk];
+      if(!res||pk(res.km)>=9999)return`<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#e8e7e0;margin:0 1px" title="${evk}: ikke deltatt"></span>`;
+      const kmS=pk(res.km);
+      const bestR=BEST_REF[r.cls]||7*60;
+      const pct=(kmS-bestR)/bestR*100;
+      const c=pct<-10?'#1D9E75':pct<15?'#378ADD':pct<35?'#BA7517':'#D85A30';
+      return`<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${c};margin:0 1px" title="${evk}: ${fk(kmS)}/km (p${res.plass}/${res.ant})"></span>`;
+    }).join('');
+    return`<tr>
+      <td style="${pc};text-align:center;font-size:11px">${i+1}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="flex:1;height:4px;background:#eee;border-radius:2px"><div style="height:4px;border-radius:2px;background:${sc_col};width:${s}%"></div></div>
+          <span style="font-size:12px;font-weight:500;color:${sc_col};width:32px;text-align:right">${r.nRuns>0?s.toFixed(1):'—'}</span>
+        </div>
+      </td>
+      <td style="font-weight:${i<3?500:400}">${r.navn}</td>
+      <td style="font-size:11px;color:#666">${r.org}</td>
+      <td style="text-align:center"><span class="b ${clrMap[r.cls]||'b40'}">${r.cls}</span></td>
+      <td style="text-align:right;color:#888">${r.nRuns}</td>
+      <td style="text-align:right;font-weight:500;color:${sc_col}">${r.nRuns>0?fk(r.bestKm):'—'}</td>
+      <td class="dots">${dots}</td>
+    </tr>`;
+  }).join('');
+}
+
+function fc(c,btn){cur=c;document.querySelectorAll('.ctrls button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render();}
+function fs(v){sq=v;render();}
+function so(col){if(sc===col)asc=!asc;else{sc=col;asc=false;}render();}
+render();
+</script>
+</body>
+</html>
