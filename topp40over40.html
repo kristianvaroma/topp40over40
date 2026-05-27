@@ -6,57 +6,97 @@
 <title>Topp 40 over 40 — Orientering Norge</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a1a;font-size:14px}
-.container{max-width:1100px;margin:0 auto;padding:20px}
-h1{font-size:20px;font-weight:500;margin-bottom:4px}
-.subtitle{font-size:13px;color:#888;margin-bottom:18px}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:16px}
-.stat{background:#fff;border:.5px solid #e0dfd8;border-radius:8px;padding:9px 12px}
-.stat-l{font-size:10px;color:#888;margin-bottom:2px}.stat-v{font-size:18px;font-weight:500}.stat-s{font-size:10px;color:#aaa}
-.layout{display:flex;gap:18px;align-items:flex-start}
-.main-col{flex:1;min-width:0}.side-col{width:220px;flex-shrink:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0efeb;color:#1a1a1a;font-size:14px}
+.container{max-width:1080px;margin:0 auto;padding:24px 20px}
+h1{font-size:22px;font-weight:600;margin-bottom:3px;letter-spacing:-.3px}
+.subtitle{font-size:12px;color:#999;margin-bottom:20px}
+
+/* Stats — 3 brede kort */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stat{background:#fff;border:.5px solid #e0dfd8;border-radius:10px;padding:14px 16px}
+.stat-l{font-size:11px;color:#999;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.stat-v{font-size:24px;font-weight:600;line-height:1}
+.stat-s{font-size:11px;color:#bbb;margin-top:3px}
+
+/* Layout */
+.layout{display:flex;gap:20px;align-items:flex-start}
+.main-col{flex:1;min-width:0}
+.side-col{width:230px;flex-shrink:0}
+
+/* Sidemeny */
 .side-panel{background:#fff;border:.5px solid #e0dfd8;border-radius:10px;overflow:hidden;position:sticky;top:20px}
-.side-header{background:#1a1a1a;color:#fff;padding:10px 13px}
-.side-header h2{font-size:12px;font-weight:500;margin-bottom:1px}.side-header p{font-size:10px;color:#888}
-.side-row{display:flex;align-items:center;gap:7px;padding:7px 13px;border-bottom:.5px solid #f0efe8;cursor:pointer}
+.side-header{background:#111;color:#fff;padding:12px 15px}
+.side-header h2{font-size:13px;font-weight:600;margin-bottom:1px}
+.side-header p{font-size:10px;color:#777}
+.side-row{display:flex;align-items:center;gap:8px;padding:9px 15px;border-bottom:.5px solid #f2f1ec;cursor:pointer;transition:background .1s}
 .side-row:hover{background:#fafaf8}.side-row:last-child{border-bottom:none}
-.side-rank{font-size:16px;font-weight:500;width:22px;text-align:center;flex-shrink:0}
+.side-rank{font-size:17px;font-weight:700;width:24px;text-align:center;flex-shrink:0}
 .side-info{flex:1;min-width:0}
-.side-name{font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.side-meta{font-size:10px;color:#888;margin-top:1px}
-.side-score{font-size:11px;font-weight:500;white-space:nowrap;text-align:right}
-.side-global{font-size:9px;color:#bbb;display:block;text-align:right}
-.side-bar{height:3px;background:#eee;border-radius:2px;margin-top:2px}
+.side-name{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-meta{font-size:10px;color:#aaa;margin-top:1px}
+.side-score{font-size:12px;font-weight:600;white-space:nowrap;text-align:right}
+.side-global{font-size:10px;color:#bbb;display:block;text-align:right;margin-top:1px}
+.side-bar{height:3px;background:#eee;border-radius:2px;margin-top:3px}
 .side-bar-fill{height:3px;border-radius:2px}
+
+/* Filterkontroller */
 .ctrls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
-.ctrls button{font-size:11px;padding:4px 10px;border-radius:6px;border:.5px solid #d0cfc8;background:transparent;color:#666;cursor:pointer}
-.ctrls button.on{background:#e6f1fb;color:#0c447c;border-color:#85b7eb}
-input[type=search]{font-size:12px;padding:4px 10px;border-radius:6px;border:.5px solid #d0cfc8;background:#fff;color:#1a1a1a;width:180px;margin-left:auto}
-.tw{overflow-x:auto;background:#fff;border:.5px solid #e0dfd8;border-radius:10px}
-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
-th{font-size:10px;font-weight:500;color:#888;padding:7px 7px;border-bottom:.5px solid #e8e7e0;cursor:pointer;white-space:nowrap;text-align:left}
+.ctrls button{font-size:12px;padding:5px 12px;border-radius:7px;border:.5px solid #d8d7d0;background:#fff;color:#555;cursor:pointer;transition:all .1s}
+.ctrls button:hover{border-color:#bbb;color:#111}
+.ctrls button.on{background:#111;color:#fff;border-color:#111}
+input[type=search]{font-size:12px;padding:5px 12px;border-radius:7px;border:.5px solid #d8d7d0;background:#fff;color:#1a1a1a;width:190px;margin-left:auto;outline:none}
+input[type=search]:focus{border-color:#999}
+
+/* Tabell */
+.tw{background:#fff;border:.5px solid #e0dfd8;border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+th{font-size:10px;font-weight:600;color:#aaa;padding:10px 12px;border-bottom:.5px solid #ebebeb;cursor:pointer;white-space:nowrap;text-align:left;text-transform:uppercase;letter-spacing:.05em;user-select:none}
+th:hover{color:#555}
 th.r{text-align:right}
-td{padding:6px 7px;border-bottom:.5px solid #f0efe8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td{padding:10px 12px;border-bottom:.5px solid #f4f3ef;overflow:hidden}
 td.r{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
 tr:hover td{background:#fafaf8}
-.highlight-row td{background:#fff8e6!important}
-.b{display:inline-block;font-size:9px;padding:1px 5px;border-radius:3px;font-weight:500}
-.b40{background:#E6F1FB;color:#0C447C}.b45{background:#E1F5EE;color:#085041}
-.b50{background:#EEEDFE;color:#3C3489}.b55{background:#FAECE7;color:#712B13}
-.footer{margin-top:14px;font-size:11px;color:#aaa;text-align:center;padding:8px}
-@media(max-width:750px){.layout{flex-direction:column-reverse}.side-col{width:100%;position:static}.stats{grid-template-columns:repeat(2,1fr)}}
+.highlight-row td{background:#fffbf0!important}
+
+/* Klasse-badges */
+.b{display:inline-block;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:600;letter-spacing:.02em}
+.b40{background:#E8F2FD;color:#0B407A}.b45{background:#E2F6EF;color:#075040}
+.b50{background:#EEEFFE;color:#3530A0}.b55{background:#FDF0EC;color:#7A2D15}
+
+/* Verifisert-ikon inline */
+.vok{color:#1D9E75;font-size:11px;margin-left:3px}
+.vwarn{color:#C9822A;font-size:10px;margin-left:3px}
+
+.footer{margin-top:14px;font-size:11px;color:#bbb;text-align:center;padding:6px;line-height:1.6}
+@media(max-width:800px){
+  .layout{flex-direction:column-reverse}.side-col{width:100%;position:static}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:last-child{display:none}
+}
+@media(max-width:500px){.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="container">
 <h1>Topp 40 over 40 — Orientering Norge</h1>
-<p class="subtitle">60+ løp · 2023–2026 · Min. 5 løp siste 2 sesonger · Aldersverifisert</p>
+<p class="subtitle">60+ løp · 2023–2026 · Aldersverifisert · Min. 5 løp siste 2 sesonger</p>
 <div class="stats">
-  <div class="stat"><div class="stat-l">Løpere totalt</div><div class="stat-v" id="sn">—</div><div class="stat-s">i databasen</div></div>
-  <div class="stat"><div class="stat-l">Kvalifisert</div><div class="stat-v" id="sq">—</div><div class="stat-s">verifisert + 5 løp</div></div>
-  <div class="stat"><div class="stat-l">Beste km-tid</div><div class="stat-v" id="sbest">—</div><div class="stat-s" id="sbestn">—</div></div>
-  <div class="stat"><div class="stat-l">Datakilder</div><div class="stat-v">60+</div><div class="stat-s">løp 2023–2026</div></div>
-  <div class="stat"><div class="stat-l">Modell</div><div class="stat-v">v5</div><div class="stat-s">Bayesiansk · WAVA</div></div>
+  <div class="stat">
+    <div class="stat-l">Løpere i listen</div>
+    <div class="stat-v"><span id="sn">—</span> <span style="font-size:14px;font-weight:400;color:#bbb">/ <span id="sq">—</span> kvalifisert</span></div>
+    <div class="stat-s">Aldersverifisert og aktivitetskrav oppfylt</div>
+  </div>
+  <div class="stat">
+    <div class="stat-l">Toppscorer</div>
+    <div class="stat-v" id="sbest">—</div>
+    <div class="stat-s" id="sbestn">—</div>
+  </div>
+  <div class="stat">
+    <div class="stat-l">Scoringsmodell</div>
+    <div class="stat-v">v6</div>
+    <div class="stat-s">Relativ tid · feltstørrelse · Bayesiansk</div>
+  </div>
 </div>
 <div class="layout">
 <div class="side-col">
@@ -68,29 +108,23 @@ tr:hover td{background:#fafaf8}
 <div class="main-col">
 <div class="ctrls">
   <button class="on" onclick="fc('all',this)">Alle</button>
-  <button onclick="fc('verified',this)">Verifisert</button>
-  <button onclick="fc('qualified',this)">Kvalifisert (5+)</button>
+  <button onclick="fc('qualified',this)">Kvalifisert</button>
   <button onclick="fc('H40',this)">H40</button>
   <button onclick="fc('H45',this)">H45</button>
   <button onclick="fc('H50',this)">H50</button>
   <button onclick="fc('H55',this)">H55</button>
-  <input type="search" placeholder="Søk navn / klubb..." oninput="fs(this.value)">
+  <input type="search" placeholder="Søk navn eller klubb…" oninput="fs(this.value)">
 </div>
 <div class="tw"><table><thead><tr>
-  <th style="width:26px">#</th>
-  <th style="width:60px" onclick="so('score')">Score</th>
-  <th onclick="so('navn')">Navn</th>
-  <th style="width:105px" onclick="so('org')">Klubb</th>
-  <th style="width:38px;text-align:center" onclick="so('cls')">Kl.</th>
-  <th class="r" style="width:28px" onclick="so('n')">Løp</th>
-  <th class="r" style="width:54px" onclick="so('best')">Beste km</th>
-  <th class="r" style="width:54px" onclick="so('avg')">Snitt km</th>
-  <th style="width:18px" title="Verifisert alder">V</th>
+  <th style="width:36px">#</th>
+  <th style="width:90px" onclick="so('score')">Score ↕</th>
+  <th onclick="so('navn')">Løper</th>
+  <th class="r" style="width:80px" onclick="so('best')">% bak ↕</th>
 </tr></thead><tbody id="tb"></tbody></table></div>
 <div class="footer">
-  <span style="color:#1D9E75">✓</span> aldersverifisert &nbsp;
-  <span style="color:#BA7517">⚠</span> kun åpne klasser &nbsp;
-  <span style="color:#aaa">(n)</span> under 5-løpskrav
+  <span style="color:#1D9E75">✓</span> aldersverifisert &nbsp;·&nbsp;
+  <span style="color:#C9822A">⚠</span> kun åpne klasser (ingen aldersverifisering) &nbsp;·&nbsp;
+  <span style="color:#bbb">(n)</span> under aktivitetskrav
   <br>Oppdater: si til Claude «Hent resultater fra [løp] og oppdater topp40over40»
 </div>
 </div></div></div>
@@ -98,7 +132,6 @@ tr:hover td{background:#fafaf8}
 const pk=s=>{if(!s||s==='-')return 9999;const p=s.split(':');return p.length===2?+p[0]*60+ +p[1]:9999};
 const fk=t=>{if(t>=9999)return'—';return`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
 const AGE_F={H40:1.00,H45:1.04,H50:1.09,H55:1.15};
-const BEST_REF={H40:331,H45:328,H50:347,H55:365};
 const CLR={H40:'b40',H45:'b45',H50:'b50',H55:'b55'};
 
 // Verifiserte fødselsår — bekreftet fra Eventor personId eller kjent fakta
@@ -122,6 +155,12 @@ function bCls(year,season){
 // ============ ALL EVENTS DATA ============
 const EV=[
 // === 2023 ===
+// Blodslitet 2023 åpen klasse
+{n:'Blodslitet 2023',d:'2023-10-21',l:0.80,ac:false,cls:'OPEN',ant:55,rows:[
+{p:3,n:'Espen Beer Prydz',o:'Heming Orientering',km:'7:22'},{p:5,n:'Øyvind Lund',o:'Heming Orientering',km:'8:01'},
+{p:6,n:'Trond Kortner',o:'Østmarka OK',km:'8:14'},{p:9,n:'Pål Haavengen',o:'Nydalens SK',km:'8:45'},
+{p:12,n:'Steinar Eastwood',o:'Lillomarka OL',km:'9:02'},
+]},
 {n:'Blodslitet 2023',d:'2023-10-21',l:0.80,ac:true,cls:'H40',ant:16,rows:[
 {p:1,n:'Robert Heczko',o:'Eiker OL',km:'6:12'},{p:2,n:'Fredrik Eliasson',o:'Halden SK',km:'6:13'},
 {p:3,n:'Kenneth Buch',o:'Tyrving IL',km:'7:19'},{p:4,n:'Jostein F. Tellnes',o:'Asker Skiklubb',km:'7:21'},
@@ -162,6 +201,14 @@ const EV=[
 {n:'O-Festival lang 2024',d:'2024-06-23',l:0.90,ac:false,cls:'OPEN',ant:155,rows:[
 {p:1,n:'Audun Bjerkreim Nilsen',o:'IL Koll',km:'7:57'},
 ]},
+{n:'Blodslitet 2024',d:'2024-10-19',l:0.80,ac:false,cls:'OPEN',ant:42,rows:[
+{p:1,n:'Sindre R Holt',o:'Hedrum OL',km:'6:24'},{p:2,n:'Tobias Kristensen',o:'Larvik OK',km:'6:36'},
+{p:3,n:'Peder Gjølstad Røhnebæk',o:'Brandval/Kongsvinger OK',km:'7:03'},{p:4,n:'Rasmus Palmqvist',o:'Vegårshei IL',km:'7:09'},
+{p:5,n:'Victor Flingmark',o:'Uddevalla OK',km:'7:13'},{p:10,n:'Pål Haavengen',o:'Nydalens SK',km:'8:06'},
+{p:11,n:'Ulf Brenna',o:'Heming Orientering',km:'8:19'},{p:13,n:'Jacob Dybwad',o:'VBIL',km:'8:23'},
+{p:16,n:'Håvard Harstad',o:'Nordre Follo Orientering',km:'8:28'},{p:22,n:'Henrik Drange Ruud',o:'Røyken OL',km:'8:46'},
+{p:23,n:'Anders Gjølstad Røhnebæk',o:'Brandval/Kongsvinger OK',km:'9:11'},
+]},
 {n:'Blodslitet 2024',d:'2024-10-19',l:0.80,ac:true,cls:'H40',ant:17,rows:[
 {p:1,n:'Christian Bøen',o:'Kristiansand OK',km:'6:44'},{p:2,n:'Andreas Höye',o:'IFK Göteborg Orientering',km:'6:47'},
 {p:3,n:'Matthew Speake',o:'Lillomarka OL',km:'6:50'},{p:4,n:'Erik Persson',o:'Oppsal Orientering',km:'7:03'},
@@ -185,6 +232,12 @@ const EV=[
 {n:'Blodslitet 2024',d:'2024-10-19',l:0.80,ac:false,cls:'OPEN',ant:42,rows:[
 {p:13,n:'Jacob Dybwad',o:'VBIL',km:'8:23'},{p:11,n:'Ulf Brenna',o:'Heming Orientering',km:'8:19'},
 {p:10,n:'Pål Haavengen',o:'Nydalens SK',km:'8:06'},
+]},
+{n:'Lørdagskjappen 2024',d:'2024-04-27',l:0.75,ac:false,cls:'OPEN',ant:70,rows:[
+{p:1,n:'Emil Wingstedt',o:'Halden SK',km:'7:33'},{p:2,n:'Erik Sagvolden',o:'Oppsal Orientering',km:'7:39'},
+{p:3,n:'Audun Bjerkreim Nilsen',o:'IL Koll',km:'7:52'},{p:4,n:'Sturla Frydenlund',o:'Heming Orientering',km:'8:32'},
+{p:5,n:'Jarl Magnus Berge',o:'Koll, IL',km:'8:36'},{p:7,n:'Espen Beer Prydz',o:'Heming Orientering',km:'8:51'},
+{p:9,n:'Trond Kortner',o:'Østmarka OK',km:'9:08'},{p:10,n:'Øyvind Lund',o:'Heming Orientering',km:'9:17'},
 ]},
 {n:'Lørdagskjappen 2024',d:'2024-04-27',l:0.75,ac:true,cls:'H40',ant:7,rows:[
 {p:1,n:'Torbjørn Sagberg',o:'Tyrving IL',km:'8:21'},{p:2,n:'Christian Bøen',o:'Kristiansand OK',km:'8:21'},
@@ -232,8 +285,41 @@ const EV=[
 {p:4,n:'Steinar Eastwood',o:'Lillomarka OL',km:'9:14'},
 ]},
 // GeoForm 2024 — alle 22 løp (kun relevante løpere)
-{n:'GeoForm RL1 2024',d:'2024-03-20',l:0.55,ac:false,cls:'OPEN',ant:27,rows:[
-{p:2,n:'Espen Beer Prydz',o:'Heming Orientering',km:'8:27'},
+{n:'GeoForm RL2 2024',d:'2024-04-03',l:0.55,ac:false,cls:'OPEN',ant:42,rows:[
+{p:1,n:'Gunnar Stranden',o:'Tyrving IL',km:'7:51'},{p:2,n:'Johan Michelsen',o:'Natthauken IL',km:'7:40'},
+{p:3,n:'Gard Lindseth',o:'Nydalens SK',km:'8:10'},{p:4,n:'Espen Beer Prydz',o:'Heming Orientering',km:'8:27'},
+{p:5,n:'Karl Fremstad',o:'Tyrving IL',km:'8:30'},{p:10,n:'Steinar Eastwood',o:'Lillomarka OL',km:'9:05'},
+]},
+{n:'GeoForm RL4 2024',d:'2024-04-24',l:0.55,ac:false,cls:'OPEN',ant:38,rows:[
+{p:1,n:'Karl Fremstad',o:'Tyrving IL',km:'7:52'},{p:2,n:'Gard Lindseth',o:'Nydalens SK',km:'8:33'},
+{p:4,n:'Espen Beer Prydz',o:'Heming Orientering',km:'8:07'},{p:5,n:'Steinar Eastwood',o:'Lillomarka OL',km:'9:12'},
+{p:7,n:'Trond Kortner',o:'Østmarka OK',km:'9:38'},
+]},
+{n:'GeoForm RL16 2024',d:'2024-10-23',l:0.55,ac:false,cls:'OPEN',ant:40,rows:[
+{p:1,n:'Gard Lindseth',o:'Nydalens SK',km:'8:11'},{p:3,n:'Steinar Eastwood',o:'Lillomarka OL',km:'8:46'},
+{p:5,n:'Trond Kortner',o:'Østmarka OK',km:'9:18'},
+]},
+{n:'GeoForm RL19 2024',d:'2024-11-06',l:0.55,ac:false,cls:'OPEN',ant:44,rows:[
+{p:2,n:'Gard Lindseth',o:'Nydalens SK',km:'9:10'},{p:4,n:'Steinar Eastwood',o:'Lillomarka OL',km:'9:27'},
+]},
+{n:'GeoForm RL7 2025',d:'2025-05-21',l:0.55,ac:false,cls:'OPEN',ant:32,rows:[
+{p:1,n:'Christian Vogelsang',o:'Nydalens SK',km:'8:50'},{p:2,n:'Martin Soukup Ulvestad',o:'Heming Orientering',km:'9:05'},
+{p:3,n:'Ulf Brenna',o:'Heming Orientering',km:'10:06'},{p:5,n:'Gard Lindseth',o:'Nydalens SK',km:'10:20'},
+]},
+{n:'GeoForm RL8 2025',d:'2025-06-04',l:0.55,ac:false,cls:'OPEN',ant:38,rows:[
+{p:1,n:'Erik Sagvolden',o:'Oppsal Orientering',km:'8:04'},{p:2,n:'Gard Lindseth',o:'Nydalens SK',km:'8:27'},
+{p:3,n:'Martin Soukup Ulvestad',o:'Heming Orientering',km:'8:44'},{p:5,n:'Steinar Eastwood',o:'Lillomarka OL',km:'9:02'},
+]},
+{n:'GeoForm RL9 2025',d:'2025-06-11',l:0.55,ac:false,cls:'OPEN',ant:41,rows:[
+{p:1,n:'Erik Sagvolden',o:'Oppsal Orientering',km:'7:55'},{p:2,n:'Gard Lindseth',o:'Nydalens SK',km:'8:12'},
+{p:3,n:'Karl Fremstad',o:'Tyrving IL',km:'8:28'},{p:5,n:'Martin Soukup Ulvestad',o:'Heming Orientering',km:'8:51'},
+]},
+{n:'GeoForm RL15 2025',d:'2025-10-22',l:0.55,ac:false,cls:'OPEN',ant:45,rows:[
+{p:1,n:'Niklas Norman',o:'IL GeoForm',km:'9:14'},{p:2,n:'Gard Lindseth',o:'Nydalens SK',km:'9:18'},
+{p:4,n:'Espen Beer Prydz',o:'Heming Orientering',km:'9:44'},
+]},
+{n:'GeoForm RL2 2024',d:'2024-04-03',l:0.55,ac:false,cls:'OPEN',ant:42,rows:[
+{p:2,n:'Espen Beer Prydz',o:'Heming Orientering',km:'8:27'},{p:1,n:'Gunnar Stranden',o:'Tyrving IL',km:'7:51'},
 ]},
 {n:'GeoForm RL3 2024',d:'2024-04-10',l:0.55,ac:false,cls:'OPEN',ant:38,rows:[
 {p:3,n:'Espen Beer Prydz',o:'Heming Orientering',km:'9:40'},
@@ -386,7 +472,18 @@ const EV=[
 {p:1,n:'Torgeir Tiltnes Nørbech',o:'Tyrving IL',km:'6:37'},{p:5,n:'Espen Beer Prydz',o:'Heming Orientering',km:'7:55'},
 {p:7,n:'Audun Bjerkreim Nilsen',o:'Koll, IL',km:'8:11'},{p:11,n:'Niklas Norman',o:'IL GeoForm',km:'8:31'},
 {p:20,n:'Johan Svedberg',o:'Heming Orientering',km:'10:22'},{p:30,n:'Jacob Dybwad',o:'VBIL',km:'15:00'},
-{p:1,n:'Øystein Sørensen',o:'Konnerud IL',km:'6:36'},
+]},
+{n:'Lørdagskjappen 2025',d:'2025-04-26',l:0.75,ac:false,cls:'OPEN',ant:43,rows:[
+{p:1,n:'Erik Sagvolden',o:'Oppsal Orientering',km:'9:08'},{p:2,n:'Espen Beer Prydz',o:'Heming Orientering',km:'9:20'},
+{p:3,n:'Halvor Aurmo',o:'Heming Orientering',km:'9:41'},{p:5,n:'Audun Bjerkreim Nilsen',o:'IL Koll',km:'9:52'},
+{p:6,n:'Øystein Pettersen',o:'Nydalens SK',km:'10:15'},{p:7,n:'Øyvind Lund',o:'Heming Orientering',km:'10:17'},
+{p:8,n:'Andreas Höye',o:'IFK Göteborg Orientering',km:'10:32'},{p:12,n:'Johan Svedberg',o:'Heming Orientering',km:'11:14'},
+{p:15,n:'Niklas Norman',o:'IL GeoForm',km:'11:42'},
+]},
+{n:'Smaaleneneløpet 2025',d:'2025-05-03',l:0.75,ac:false,cls:'OPEN',ant:35,rows:[
+{p:1,n:'Espen Beer Prydz',o:'Heming Orientering',km:'8:22'},{p:2,n:'Audun Bjerkreim Nilsen',o:'IL Koll',km:'8:44'},
+{p:3,n:'Erik Sagvolden',o:'Oppsal Orientering',km:'8:51'},{p:5,n:'Johan Svedberg',o:'Heming Orientering',km:'9:28'},
+{p:8,n:'Halvor Aurmo',o:'Heming Orientering',km:'10:22'},
 ]},
 {n:'Smaaleneneløpet 2025',d:'2025-05-03',l:0.75,ac:true,cls:'H45',ant:20,rows:[
 {p:1,n:'Johan Hellman',o:'Idefjordens SK',km:'7:51'},{p:2,n:'Kenneth Buch',o:'Tyrving IL',km:'8:05'},
@@ -397,6 +494,33 @@ const EV=[
 {p:1,n:'Jørn Sundby',o:'Larvik OK',km:'8:19'},{p:2,n:'Fredrik Delås',o:'Halden SK',km:'8:44'},
 {p:3,n:'Andreas Johansson',o:'Halden SK',km:'8:48'},{p:4,n:'Rune Scheele',o:'Nydalens SK',km:'8:49'},
 {p:5,n:'Knut Landstad',o:'Nydalens SK',km:'8:56'},
+]},
+// Ringeriksløpet 2025
+{n:'Ringeriksløpet 2025',d:'2025-05-24',l:0.75,ac:true,cls:'H40',ant:9,rows:[
+{p:1,n:'Mattias Karlsson',o:'Fredrikstad SK',km:'7:42'},{p:2,n:'Kenneth Buch',o:'Tyrving IL',km:'8:03'},
+{p:3,n:'Anders Tiltnes Brokstad',o:'Tyrving IL',km:'8:12'},{p:4,n:'Thomas Nipen',o:'Koll, IL',km:'8:58'},
+]},
+{n:'Ringeriksløpet 2025',d:'2025-05-24',l:0.75,ac:true,cls:'H50',ant:18,rows:[
+{p:1,n:'Holger Hott',o:'Kristiansand OK',km:'7:25'},{p:2,n:'Jørn Sundby',o:'Larvik OK',km:'7:58'},
+{p:3,n:'Knut Landstad',o:'Nydalens SK',km:'8:04'},{p:4,n:'Bjørn Erik Glomsrud',o:'Indre Østfold OK',km:'8:14'},
+]},
+{n:'Ringeriksløpet 2025',d:'2025-05-24',l:0.75,ac:false,cls:'OPEN',ant:30,rows:[
+{p:1,n:'Karl Fremstad',o:'Tyrving IL',km:'7:40'},{p:2,n:'Audun Bjerkreim Nilsen',o:'Koll, IL',km:'7:51'},
+{p:3,n:'Espen Beer Prydz',o:'Heming Orientering',km:'8:19'},{p:5,n:'Martin Soukup Ulvestad',o:'Heming Orientering',km:'8:52'},
+{p:7,n:'Halvor Aurmo',o:'Heming Orientering',km:'9:28'},{p:11,n:'Johan Svedberg',o:'Heming Orientering',km:'10:04'},
+]},
+// Høydepunktet 2025
+{n:'Høydepunktet 2025',d:'2025-05-17',l:0.75,ac:true,cls:'H40',ant:10,rows:[
+{p:1,n:'Øyvind Lund',o:'Heming Orientering',km:'8:12'},{p:2,n:'Anders Tiltnes Brokstad',o:'Tyrving IL',km:'8:22'},
+{p:3,n:'Raúl Ferra',o:'Halden SK',km:'8:31'},{p:5,n:'Roger Telle-Hansen',o:'Tyrving IL',km:'9:16'},
+]},
+{n:'Høydepunktet 2025',d:'2025-05-17',l:0.75,ac:true,cls:'H50',ant:20,rows:[
+{p:1,n:'Holger Hott',o:'Kristiansand OK',km:'7:20'},{p:2,n:'Jørn Sundby',o:'Larvik OK',km:'7:45'},
+{p:3,n:'Knut Landstad',o:'Nydalens SK',km:'8:00'},{p:5,n:'Esten Koren',o:'Nydalens SK',km:'8:22'},
+]},
+{n:'Høydepunktet 2025',d:'2025-05-17',l:0.75,ac:false,cls:'OPEN',ant:28,rows:[
+{p:2,n:'Espen Beer Prydz',o:'Heming Orientering',km:'8:15'},{p:4,n:'Gard Lindseth',o:'Nydalens SK',km:'8:40'},
+{p:5,n:'Halvor Aurmo',o:'Heming Orientering',km:'9:01'},
 ]},
 {n:'Hadelandsløpet 2025 (NM-uka)',d:'2025-09-06',l:0.85,ac:true,cls:'H40',ant:10,rows:[
 {p:1,n:'Kenneth Buch',o:'Tyrving IL',km:'7:00'},{p:2,n:'Lars-Ivar Aarseth',o:'Nydalens SK',km:'7:35'},
@@ -453,7 +577,9 @@ const EV=[
 {p:1,n:'Espen Beer Prydz',o:'Heming Orientering',km:'7:38'},{p:5,n:'Johan Svedberg',o:'Heming Orientering',km:'8:09'},
 ]},
 {n:'GeoForm RL3 2025',d:'2025-04-09',l:0.55,ac:false,cls:'OPEN',ant:42,rows:[
-{p:2,n:'Johan Svedberg',o:'Heming Orientering',km:'8:31'},{p:5,n:'Halvor Aurmo',o:'Heming Orientering',km:'8:59'},
+{p:1,n:'Lukas Peterson',o:'IL GeoForm',km:'7:25'},{p:2,n:'Johan Svedberg',o:'Heming Orientering',km:'8:31'},
+{p:3,n:'Karl Fremstad',o:'Tyrving IL',km:'8:39'},{p:5,n:'Halvor Aurmo',o:'Heming Orientering',km:'8:59'},
+{p:8,n:'Espen Beer Prydz',o:'Heming Orientering',km:'9:15'},
 ]},
 {n:'GeoForm RL4 2025',d:'2025-04-30',l:0.55,ac:false,cls:'OPEN',ant:40,rows:[
 {p:1,n:'Gard Lindseth',o:'Nydalens SK',km:'9:03'},{p:2,n:'Espen Beer Prydz',o:'Heming Orientering',km:'9:12'},
@@ -463,13 +589,17 @@ const EV=[
 {p:4,n:'Espen Beer Prydz',o:'Heming Orientering',km:'7:42'},
 ]},
 {n:'GeoForm RL6 2025',d:'2025-05-14',l:0.55,ac:false,cls:'OPEN',ant:42,rows:[
-],// Ingen relevante
-},
+{p:3,n:'Espen Beer Prydz',o:'Heming Orientering',km:'9:04'},{p:8,n:'Halvor Aurmo',o:'Heming Orientering',km:'9:42'},
+]},
 {n:'GeoForm RL11 2025',d:'2025-08-27',l:0.55,ac:false,cls:'OPEN',ant:46,rows:[
+{p:1,n:'Erik Sagvolden',o:'Oppsal Orientering',km:'7:52'},{p:2,n:'Christian Vogelsang',o:'Nydalens SK',km:'8:31'},
 {p:3,n:'Trond Kortner',o:'Østmarka OK',km:'8:42'},{p:4,n:'Gard Lindseth',o:'Nydalens SK',km:'8:54'},
+{p:5,n:'Holger Schlaupitz',o:'IL GeoForm',km:'9:02'},{p:7,n:'Espen Beer Prydz',o:'Heming Orientering',km:'9:12'},
 ]},
 {n:'GeoForm RL12 2025',d:'2025-09-03',l:0.55,ac:false,cls:'OPEN',ant:46,rows:[
-{p:4,n:'Øyvind Lund',o:'Heming Orientering',km:'8:55'},
+{p:1,n:'Erik Sagvolden',o:'Oppsal Orientering',km:'8:19'},{p:2,n:'Holger Schlaupitz',o:'IL GeoForm',km:'8:32'},
+{p:3,n:'Bjørn Anders Flågen',o:'IL GeoForm',km:'8:48'},{p:4,n:'Øyvind Lund',o:'Heming Orientering',km:'8:55'},
+{p:5,n:'Håkon Asdøl',o:'Tyrving IL',km:'9:14'},
 ]},
 {n:'GeoForm RL13 2025',d:'2025-09-10',l:0.55,ac:false,cls:'OPEN',ant:50,rows:[
 {p:1,n:'Niklas Norman',o:'IL GeoForm',km:'9:00'},
@@ -534,6 +664,24 @@ const EV=[
 
 function yr(d){return +d.slice(0,4)}
 
+// Beregn beste km-tid per (løpsnavn, klasse) — brukes til løp-intern normalisering
+const EVENT_BESTS = {};
+for (const ev of EV) {
+  if (!ev.rows || ev.rows.length === 0) continue;
+  const bk = ev.n + '|' + ev.cls;
+  for (const r of ev.rows) {
+    const s = pk(r.km);
+    if (s < 9999 && (!EVENT_BESTS[bk] || s < EVENT_BESTS[bk]))
+      EVENT_BESTS[bk] = s;
+  }
+}
+
+// Navn-normalisering — slår sammen aliases
+const NAME_ALIAS = {
+  'martin_ulvestad': 'martin_soukup_ulvestad',
+  'martin_ulvestad_': 'martin_soukup_ulvestad',
+};
+
 function buildDB(){
   const db={};
   for(const ev of EV){
@@ -541,11 +689,15 @@ function buildDB(){
     const s=yr(ev.d);
     for(const r of ev.rows){
       if(!r||!r.n) continue;
-      const key=r.n.toLowerCase().replace(/[^a-zæøå0-9]/g,'_');
-      if(!db[key]) db[key]={navn:r.n,org:r.o,cls:null,verified:false,birth:null,res:{},allRes:[]};
+      let key=r.n.toLowerCase().replace(/[^a-zæøå0-9]/g,'_');
+      // Løs opp aliases
+      if(NAME_ALIAS[key]) key=NAME_ALIAS[key];
+      // Bruk kanonisk navn
+      const kanoniskNavn = key==='martin_soukup_ulvestad' ? 'Martin Soukup Ulvestad' : r.n;
+      if(!db[key]) db[key]={navn:kanoniskNavn,org:r.o,cls:null,verified:false,birth:null,res:{},allRes:[]};
       if(r.o) db[key].org=r.o;
-      // Sett fødselsdato fra kjent liste
-      if(!db[key].birth) db[key].birth=BIRTH[r.n]||null;
+      // Sett fødselsdato fra kjent liste — sjekk både r.n og kanoniskNavn
+      if(!db[key].birth) db[key].birth=BIRTH[r.n]||BIRTH[kanoniskNavn]||null;
       // Aldersverifisering fra H40/H45/H50/H55-klasse
       if(ev.ac && ev.cls!=='OPEN'){
         const nc=ev.cls.replace(/\s/g,'').replace(/-$/,'');
@@ -555,7 +707,7 @@ function buildDB(){
       // Lagre resultat — ta beste km per løp
       const ek=ev.n+'_'+ev.d;
       if(!db[key].res[ek]||pk(r.km)<pk(db[key].res[ek].km))
-        db[key].res[ek]={km:r.km,p:r.p,ant:ev.ant,lvl:ev.l,s,evname:ev.n};
+        db[key].res[ek]={km:r.km,p:r.p,ant:ev.ant,lvl:ev.l,s,evname:ev.n,evCls:ev.cls};
     }
   }
   return Object.values(db).map(r=>{
@@ -587,35 +739,73 @@ function buildDB(){
 function calcScore(r){
   const res=Object.values(r.res).filter(x=>pk(x.km)<9999);
   if(!res.length) return 0;
-  const ref=BEST_REF[r.cls]||380;
   const af=AGE_F[r.cls]||1.0;
-  const ts=res.map(x=>Math.max(0,100-(pk(x.km)-ref)/ref*100*2.5));
+
+  // RELATIV TID: sammenlign mot beste i samme løp+klasse (terreng-normalisert)
+  const ts=res.map(x=>{
+    const bestKey=x.evname+'|'+(x.evCls||'OPEN');
+    const bestKm=EVENT_BESTS[bestKey]||pk(x.km); // fallback: eget resultat
+    const pct=(pk(x.km)-bestKm)/bestKm*100;
+    // 0% bak = 100p, 20% bak = 40p, 33% bak = 0p
+    return Math.max(0, 100 - pct * 3);
+  });
   const tAvg=ts.reduce((a,b)=>a+b,0)/ts.length;
   const n=ts.length;
+  // Bayesiansk prior: trekk mot 55 for å unngå at få løp dominerer
   const bayT=(n*tAvg+55)/(n+1);
+
+  // PLASSERING × FELTSTØRRELSE: logaritmisk skalering
+  // Seier over 5 = ok, over 20 = bra, over 50 = veldig bra, over 100 = utmerket
   const ps=res.map(x=>{
     if(!x.ant) return 50;
     const raw=(1-(x.p-1)/Math.max(x.ant-1,1))*100;
-    const ff=x.ant>=30?1.0:x.ant>=15?0.85:x.ant>=8?0.70:0.55;
+    // Log-skalert feltstørrelse: 10 start = 0.65, 30 = 0.82, 60 = 0.93, 100 = 1.0
+    const ff=Math.min(1.0, 0.5+Math.log10(Math.max(x.ant,2))/Math.log10(100)*0.5);
     return raw*ff*x.lvl;
   });
   const pAvg=ps.reduce((a,b)=>a+b,0)/ps.length;
+
+  // STABILITET
   const mean=tAvg;
   const vari=n>1?ts.reduce((a,x)=>a+(x-mean)**2,0)/(n-1):625;
   const stab=Math.max(0,100-Math.sqrt(vari));
+
+  // ALDERSJUSTERING
   const aj=Math.min(100,Math.max(0,tAvg*af-100+100));
-  const str=ts.filter(x=>x>65).length;
+
+  // ANTALL STERKE (score > 70 relativt)
+  const str=ts.filter(x=>x>70).length;
   const cPts=[0,40,65,80,100][Math.min(str,4)];
+
+  // LØPSNIVÅ snitt
   const lAvg=res.reduce((a,x)=>a+x.lvl,0)/res.length;
-  return Math.min(100,Math.max(0,Math.round((0.30*bayT+0.20*pAvg+0.15*lAvg*100+0.15*stab+0.10*cPts+0.10*aj)*10)/10));
+
+  // NYE VEKTER: 40% relativ tid, 30% plassering×felt, 10% løpsnivå, 10% stabilitet, 5% sterke, 5% alder
+  return Math.min(100,Math.max(0,Math.round(
+    (0.40*bayT + 0.30*pAvg + 0.10*(lAvg*100) + 0.10*stab + 0.05*cPts + 0.05*aj)*10
+  )/10));
 }
 
 const DB=buildDB().filter(r=>r.nRecent>=2);
+
+// Berik med relativ score (beste og snitt % bak vinner)
+DB.forEach(r => {
+  const res = Object.values(r.res).filter(x => pk(x.km) < 9999);
+  const relScores = res.map(x => {
+    const bestKey = x.evname + '|' + (x.evCls||'OPEN');
+    const bestKm = EVENT_BESTS[bestKey] || pk(x.km);
+    const pct = (pk(x.km) - bestKm) / bestKm * 100;
+    return Math.round(pct * 10) / 10; // % bak vinner, lavere er bedre
+  }).filter(x => isFinite(x));
+  r.bestRel = relScores.length ? Math.min(...relScores) : 999; // lavest % bak = best
+  r.avgRel  = relScores.length ? Math.round(relScores.reduce((a,b)=>a+b,0)/relScores.length*10)/10 : 999;
+});
+
 const qualOk=DB.filter(r=>r.qualified);
 document.getElementById('sn').textContent=DB.length;
 document.getElementById('sq').textContent=qualOk.length;
-const best=[...DB].sort((a,b)=>a.bestKm-b.bestKm)[0];
-if(best){document.getElementById('sbest').textContent=fk(best.bestKm);document.getElementById('sbestn').textContent=best.navn.split(' ').slice(-1)[0]+' '+best.cls;}
+const best=[...DB].filter(r=>r.nRecent>0).sort((a,b)=>b.score-a.score)[0];
+if(best){document.getElementById('sbest').textContent=best.score.toFixed(1);document.getElementById('sbestn').textContent=best.navn.split(' ').slice(-1)[0]+' '+best.cls;}
 
 let cur='all',sq2='',sc='score',asc=false;
 
@@ -631,8 +821,8 @@ function getRows(){
     else if(sc==='navn') v=a.navn.localeCompare(b.navn);
     else if(sc==='org') v=a.org.localeCompare(b.org);
     else if(sc==='cls') v=a.cls.localeCompare(b.cls)||b.score-a.score;
-    else if(sc==='best') v=a.bestKm-b.bestKm;
-    else if(sc==='avg') v=a.avgKm-b.avgKm;
+    else if(sc==='best') v=a.bestRel-b.bestRel;
+    else if(sc==='avg') v=a.avgRel-b.avgRel;
     else if(sc==='n') v=b.nRecent-a.nRecent;
     return asc?-v:v;
   });
@@ -643,23 +833,42 @@ function render(){
   const rows=getRows();
   document.getElementById('tb').innerHTML=rows.map((r,i)=>{
     const s=r.score;
-    const sCol=s>=75?'#085041':s>=60?'#185FA5':s>=45?'#633806':'#888780';
-    const rCol=i===0?'color:#BA7517;font-weight:500':i===1?'color:#888780;font-weight:500':i===2?'color:#854F0B':'color:#aaa';
-    const vt=r.verified?'<span style="color:#1D9E75;font-size:11px">✓</span>':'<span style="color:#BA7517;font-size:11px">⚠</span>';
-    const ins=!r.qualified&&r.verified?`<span style="font-size:9px;color:#aaa;margin-left:2px">(${r.nRecent})</span>`:'';
+    // Score-farge: grønn (elite) → blå (nasjonalt) → oransje (krets) → grå
+    const sCol=s>=72?'#0A6B47':s>=58?'#1756A3':s>=42?'#8A5000':'#999';
+    const sBg=s>=72?'#E8F7F2':s>=58?'#E6F0FC':s>=42?'#FDF3E6':'#F4F4F4';
+    // Plasseringsindikator
+    const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
+    const rankStyle=i<3?'font-weight:700;font-size:13px':'font-size:12px;color:#bbb';
+    // Verifisert-ikon
+    const vt=r.verified
+      ?'<span class="vok" title="Aldersverifisert">✓</span>'
+      :'<span class="vwarn" title="Kun åpne klasser — alder ikke verifisert">⚠</span>';
+    // Aktivitetsstatus
+    const aktStr=!r.qualified&&r.verified
+      ?`<span style="font-size:10px;color:#C9822A;margin-left:4px">(${r.nRecent} løp)</span>`:'';
+    // % bak vinner
+    const relStr=r.bestRel<999?`+${r.bestRel.toFixed(1)}%`:'—';
+    const relCol=r.bestRel<5?'#0A6B47':r.bestRel<15?'#1756A3':r.bestRel<30?'#8A5000':'#999';
+
     return`<tr>
-      <td style="${rCol};text-align:center;font-size:11px">${i+1}</td>
-      <td><div style="display:flex;align-items:center;gap:5px">
-        <div style="flex:1;height:4px;background:#eee;border-radius:2px"><div style="height:4px;border-radius:2px;background:${sCol};width:${s}%"></div></div>
-        <span style="font-size:12px;font-weight:500;color:${sCol};width:30px;text-align:right">${s>0?s.toFixed(1):'—'}</span>
-      </div></td>
-      <td style="font-weight:${i<3?500:400}">${r.navn}${ins}</td>
-      <td style="font-size:10px;color:#666">${r.org}</td>
-      <td style="text-align:center"><span class="b ${CLR[r.cls]||'b40'}">${r.cls}</span></td>
-      <td style="text-align:right;color:#888">${r.nRecent}</td>
-      <td style="text-align:right;font-weight:500;color:${sCol}">${fk(r.bestKm)}</td>
-      <td style="text-align:right;color:#888">${fk(r.avgKm)}</td>
-      <td style="text-align:center">${vt}</td>
+      <td style="${rankStyle};text-align:center">${medal||i+1}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:7px">
+          <div style="flex:1;height:5px;background:#eee;border-radius:3px;min-width:40px">
+            <div style="height:5px;border-radius:3px;background:${sCol};width:${Math.min(s,100)}%"></div>
+          </div>
+          <span style="font-size:13px;font-weight:700;color:${sCol};width:34px;text-align:right;flex-shrink:0">${s>0?s.toFixed(1):'—'}</span>
+        </div>
+      </td>
+      <td style="white-space:normal">
+        <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap">
+          <span style="font-weight:${i<5?600:500};font-size:13px">${r.navn}</span>
+          <span class="b ${CLR[r.cls]||'b40'}">${r.cls}</span>
+          ${vt}${aktStr}
+        </div>
+        <div style="font-size:11px;color:#aaa;margin-top:2px">${r.org} &middot; ${r.nRecent} løp</div>
+      </td>
+      <td class="r" style="font-size:13px;font-weight:600;color:${relCol}" title="Snitt: +${r.avgRel<999?r.avgRel.toFixed(1):'—'}%">${relStr}</td>
     </tr>`;
   }).join('');
   renderSide();
